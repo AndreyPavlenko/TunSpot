@@ -1,0 +1,10 @@
+.*/
+*.md
+!.github/
+!.gitignore
+!README.md
+!README.md
+*.iml
+build/
+app/build/
+local.properties
