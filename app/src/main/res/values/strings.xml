@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TunSpot</string>
+    <string name="app_mode_tag">L3/L4</string>
+
+    <string name="server_connected">ShellServer: Connected</string>
+    <string name="server_status_detail">ShellServer: %1$s</string>
+    <string name="server_not_paired">Not connected — pair Wireless debugging or run scripts/start-shell-server.sh</string>
+    <string name="server_not_connected_paired">Not connected — tap Start Server</string>
+    <string name="server_wireless_off">Wireless debugging is off — enable it to auto-start</string>
+    <string name="vpn_active">Active VPN: Active (MTU %1$d, domain: %2$s)</string>
+    <string name="vpn_not_connected">Active VPN: Not connected</string>
+    <string name="router_status">Router: %1$s</string>
+    <string name="idle">Stopped</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="counters">Hotspot: %1$s\nConnected clients: %2$d\nRX (upload): %3$s\nTX (download): %4$s\nSessions: TCP %5$d, UDP %6$d, ICMP %7$d</string>
+
+    <string name="start_router">Start Router</string>
+    <string name="stop_router">Stop Router</string>
+    <string name="diagnostics">Diagnostics</string>
+
+    <!-- Route dispatch banner -->
+    <string name="banner_running">Routing Active</string>
+    <string name="banner_starting">Starting Router…</string>
+    <string name="banner_stopping">Stopping Router…</string>
+    <string name="banner_ready">Ready to Route</string>
+    <string name="banner_setup_needed">Prerequisites Required</string>
+    <string name="banner_fail_closed">Fail-Closed Triggered</string>
+    <string name="banner_sub_running">Fail-closed armed · Zero-config clients</string>
+    <string name="banner_sub_ready">ShellServer and VPN ready · Tap Start Router</string>
+    <string name="banner_sub_blocked_both">Connect ShellServer and an active VPN to start</string>
+    <string name="banner_sub_blocked_server">Start or pair ShellServer via Wireless ADB</string>
+    <string name="banner_sub_blocked_vpn">Connect a VPN app to enable routing</string>
+    <string name="clients_label">clients</string>
+    <string name="client_singular">client</string>
+
+    <!-- 3-Bay prerequisite strip -->
+    <string name="bay_adb_title">ShellServer</string>
+    <string name="bay_vpn_title">VPN</string>
+    <string name="bay_ap_title">Hotspot</string>
+    <string name="bay_content_description">%1$s %2$s, %3$s. Open %4$s.</string>
+    <string name="bay_adb_connected">Connected</string>
+    <string name="bay_adb_unpaired">Unpaired</string>
+    <string name="bay_adb_wireless_off">Debug off</string>
+    <string name="bay_adb_disconnected">Stopped</string>
+    <string name="bay_adb_pairing">Pairing</string>
+    <string name="bay_adb_busy">Starting</string>
+    <string name="bay_vpn_mtu">MTU %1$d</string>
+    <string name="bay_vpn_off">Not active</string>
+    <string name="bay_ap_bridged">Bridged</string>
+    <string name="bay_ap_standby">Standby</string>
+    <string name="stamp_ok">OK</string>
+    <string name="stamp_up">UP</string>
+    <string name="stamp_on">ON</string>
+    <string name="stamp_off">OFF</string>
+    <string name="stamp_pair">PAIR</string>
+    <string name="stamp_wait">WAIT</string>
+    <string name="stamp_err">ERR</string>
+    <string name="bay_link_dev">Dev opts</string>
+    <string name="bay_link_vpn">VPN</string>
+    <string name="bay_link_hotspot">Hotspot</string>
+
+    <!-- Inline guided setup & recovery -->
+    <string name="setup_adb_title">Wireless ADB Setup</string>
+    <string name="setup_adb_step_1">1. Open Developer options and turn on Wireless debugging.</string>
+    <string name="setup_adb_step_2">2. Tap Pair Wireless ADB, then open \"Pair device with pairing code\".</string>
+    <string name="setup_adb_step_3">3. Enter the 6-digit code in the notification or via Enter Code below.</string>
+    <string name="setup_adb_script_hint">PC fallback: scripts/start-shell-server.sh</string>
+    <string name="setup_adb_pairing_title">Waiting for Pairing Code</string>
+    <string name="setup_adb_wireless_off_title">Wireless Debugging Off</string>
+    <string name="setup_adb_server_stopped_title">ShellServer Disconnected</string>
+    <string name="setup_vpn_title">No Active VPN Detected</string>
+    <string name="setup_vpn_hint">Connect your VPN app before starting. If your VPN is already active, make sure TunSpot is not excluded in its app split-tunneling settings.</string>
+    <string name="fail_closed_check_hotspot">Verify Wi-Fi Hotspot settings</string>
+
+    <!-- Bilateral telemetry & sessions -->
+    <string name="telemetry_upload">Upload (RX)</string>
+    <string name="telemetry_download">Download (TX)</string>
+    <string name="telemetry_total">%1$s total</string>
+    <string name="session_tcp">TCP</string>
+    <string name="session_udp">UDP</string>
+    <string name="session_icmp">ICMP</string>
+    <string name="router_guard_note">Zero-config clients · L3/L4 NAT &amp; DNS</string>
+    <string name="router_blocked_hint">Connect ShellServer and an active VPN to enable routing</string>
+
+    <!-- Quick system shortcuts -->
+    <string name="shortcut_vpn">VPN Settings</string>
+
+    <!-- Diagnostics & live log sheet / panel -->
+    <string name="logs_title">Diagnostics &amp; Logs</string>
+    <string name="logs_action_short">Logs</string>
+    <string name="logs_line_count">%1$d lines</string>
+    <string name="logs_empty_hint">No log output yet. Start the router or run Diagnostics to inspect ShellServer, Wireless ADB, VPN, and native engine state.</string>
+    <string name="logs_run_diagnostics">Run Diagnostics</string>
+    <string name="logs_running">Running…</string>
+    <string name="logs_copy">Copy</string>
+    <string name="logs_share">Share</string>
+    <string name="logs_clear">Clear</string>
+    <string name="logs_copied_snackbar">Logs copied to clipboard</string>
+    <string name="logs_cleared_snackbar">Log view cleared</string>
+    <string name="logs_share_subject">TunSpot Diagnostics &amp; Log</string>
+
+    <!-- Manual pairing dialog -->
+    <string name="adb_manual_pair_subtitle">From Developer options → Wireless debugging → Pair device with pairing code.</string>
+    <string name="adb_manual_pair_invalid">Enter a valid port (1–65535) and 6-digit pairing code.</string>
+
+    <!-- Service notifications & existing ADB strings -->
+    <string name="channel_name">Router</string>
+    <string name="notification_starting">Starting…</string>
+    <string name="notification_running">Running, connected clients: %1$d</string>
+    <string name="notification_stopping">Stopping…</string>
+    <string name="stop">Stop</string>
+
+    <string name="adb_channel_name">Wireless ADB pairing</string>
+    <string name="adb_pairing_title">Wireless ADB pairing</string>
+    <string name="adb_pairing_searching">Open Wireless debugging → Pair device with pairing code</string>
+    <string name="adb_pairing_found">Pairing service found (port %1$d). Enter 6-digit code.</string>
+    <string name="adb_pairing_in_progress">Pairing…</string>
+    <string name="adb_pairing_failed">Pairing failed: %1$s. Enter the code again.</string>
+    <string name="adb_pairing_code_empty">Pairing code is empty. Enter 6-digit code.</string>
+    <string name="adb_pairing_port_lost">Pairing service lost. Reopen Pair device with pairing code.</string>
+    <string name="adb_enter_code">Enter code</string>
+    <string name="adb_code_hint">6-digit pairing code</string>
+    <string name="adb_port_hint">Pairing port</string>
+    <string name="adb_cancel">Cancel</string>
+    <string name="adb_start_server">Start Server</string>
+    <string name="adb_pair">Pair</string>
+    <string name="adb_pair_wireless">Pair Wireless ADB</string>
+    <string name="adb_cancel_pair">Cancel Pairing</string>
+    <string name="adb_open_dev_options">Wireless Debugging</string>
+</resources>

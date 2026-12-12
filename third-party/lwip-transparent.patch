@@ -1,0 +1,75 @@
+--- a/src/core/ipv4/ip4.c
++++ b/src/core/ipv4/ip4.c
+@@ -403,6 +403,7 @@
+ }
+ #endif /* IP_FORWARD */
+ 
++#ifndef TUNSPOT_TRANSPARENT_IP4
+ /** Return true if the current input packet should be accepted on this netif */
+ static int
+ ip4_input_accept(struct netif *netif)
+@@ -441,6 +442,7 @@
+   }
+   return 0;
+ }
++#endif /* !TUNSPOT_TRANSPARENT_IP4 */
+ 
+ /**
+  * This function is called by the network interface device driver when
+@@ -572,6 +574,12 @@
+     }
+ #endif /* LWIP_IGMP */
+   } else {
++#ifdef TUNSPOT_TRANSPARENT_IP4
++    /* terminate any unicast destination on inp; loopback is never valid on the wire (RFC 1122) */
++    netif = (netif_is_up(inp) && !ip4_addr_isany_val(*netif_ip4_addr(inp)) &&
++             !ip4_addr_isbroadcast(ip4_current_dest_addr(), inp) &&
++             !ip4_addr_isloopback(ip4_current_dest_addr())) ? inp : NULL;
++#else /* TUNSPOT_TRANSPARENT_IP4 */
+     /* start trying with inp. if that's not acceptable, start walking the
+        list of configured netifs. */
+     if (ip4_input_accept(inp)) {
+@@ -598,6 +606,7 @@
+ #endif /* !LWIP_SINGLE_NETIF */
+       }
+     }
++#endif /* TUNSPOT_TRANSPARENT_IP4 */
+   }
+ 
+ #if IP_ACCEPT_LINK_LAYER_ADDRESSING
+--- a/src/core/tcp_in.c
++++ b/src/core/tcp_in.c
+@@ -357,6 +357,21 @@
+       prev = lpcb_prev;
+     }
+ #endif /* SO_REUSE */
++#ifdef TUNSPOT_TRANSPARENT_TCP
++    /* no listener on this port: fall back to a wildcard (any address, port 0) one */
++    if (lpcb == NULL) {
++      prev = NULL;
++      for (lpcb = tcp_listen_pcbs.listen_pcbs; lpcb != NULL; lpcb = lpcb->next) {
++        if ((lpcb->local_port == 0) && ip_addr_isany(&lpcb->local_ip) &&
++            IP_ADDR_PCB_VERSION_MATCH(lpcb, ip_current_dest_addr()) &&
++            ((lpcb->netif_idx == NETIF_NO_INDEX) ||
++             (lpcb->netif_idx == netif_get_index(ip_data.current_input_netif)))) {
++          break;
++        }
++        prev = (struct tcp_pcb *)lpcb;
++      }
++    }
++#endif /* TUNSPOT_TRANSPARENT_TCP */
+     if (lpcb != NULL) {
+       /* Move this PCB to the front of the list so that subsequent
+          lookups will be faster (we exploit locality in TCP segment
+@@ -675,7 +690,11 @@
+     /* Set up the new PCB. */
+     ip_addr_copy(npcb->local_ip, *ip_current_dest_addr());
+     ip_addr_copy(npcb->remote_ip, *ip_current_src_addr());
++#ifdef TUNSPOT_TRANSPARENT_TCP
++    npcb->local_port = tcphdr->dest; /* pcb->local_port is 0 for a wildcard listener */
++#else /* TUNSPOT_TRANSPARENT_TCP */
+     npcb->local_port = pcb->local_port;
++#endif /* TUNSPOT_TRANSPARENT_TCP */
+     npcb->remote_port = tcphdr->src;
+     npcb->state = SYN_RCVD;
+     npcb->rcv_nxt = seqno + 1;
